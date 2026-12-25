@@ -1,0 +1,68 @@
+export const siteConfig = {
+  name: "Craft with Huria",
+  shortName: "Huria",
+  tagline: "Handmade gifts & handcrafted bouquets",
+  description:
+    "Craft with Huria creates handmade gifts and handcrafted bouquets for every occasion across Pakistan. Cash on Delivery available.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  country: "Pakistan",
+  currencyCode: "PKR",
+  currencySymbol: "Rs.",
+  locale: "en-PK",
+  copyrightYear: 2026,
+  whatsapp: {
+    display: "+92 3196332334",
+    number: "923196332334",
+  },
+  contact: {
+    email: "ABDULLAHSAIGAL93@GMAIL.COM.pk",
+    phone: "+92 3196332334",
+    address: "KARACHI,KARACHI, Pakistan",
+    hours: "Mon – Sat, 10:00 AM – 7:00 PM (PKT)",
+  },
+  freeShippingThreshold: 5000,
+  deliveryFee: 250,
+  returnWindowDays: 7,
+  legalUpdatedAt: "24 December 2026",
+  deliveryEstimates: {
+    standard: "3–5 working days",
+    remote: "5–7 working days",
+  },
+  bankTransfer: {
+    bankName: "",
+    accountTitle: "",
+    accountNumber: "",
+    iban: "",
+  },
+  nav: [
+    { label: "Home", href: "/" },
+    { label: "All Gifts", href: "/shop" },
+    { label: "New Arrivals", href: "/shop?sort=new" },
+    { label: "Best Sellers", href: "/shop?sort=best-selling" },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ],
+  footerLinks: {
+    shop: [
+      { label: "All Gifts", href: "/shop" },
+      { label: "New Arrivals", href: "/shop?sort=new" },
+      { label: "Best Sellers", href: "/shop?sort=best-selling" },
+      { label: "Baby & Newborn Gifts", href: "/shop?category=baby-gifts" },
+      { label: "Chocolate Bouquets", href: "/shop?category=chocolate-bouquets" },
+      { label: "Gift Hampers", href: "/shop?category=gift-hampers" },
+      { label: "Romantic Gifts", href: "/shop?category=romantic-gifts" },
+    ],
+    help: [
+      { label: "Contact Us", href: "/contact" },
+      { label: "FAQ", href: "/faq" },
+      { label: "Shipping & Delivery", href: "/shipping" },
+      { label: "Returns & Exchanges", href: "/returns" },
+      { label: "Track Your Order", href: "/track-order" },
+    ],
+    company: [
+      { label: "About Us", href: "/about" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
+    ],
+  },
+} as const;
