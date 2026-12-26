@@ -27,11 +27,19 @@ export function ProductSection({
   return (
     <section
       id={id}
-      className={`scroll-mt-24 py-16 sm:py-20 ${
-        tone === "sand" ? "bg-sand-light" : "bg-white"
+      className={`relative scroll-mt-24 overflow-hidden py-16 sm:py-20 ${
+        tone === "sand" ? "bg-sand-light/70" : "bg-white/75"
       }`}
     >
-      <div className="container-page">
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute h-72 w-72 animate-blob rounded-full blur-3xl ${
+          tone === "sand"
+            ? "-right-24 top-6 bg-accent-soft/60"
+            : "-left-24 bottom-0 bg-brand-soft/60"
+        }`}
+      />
+      <div className="container-page relative">
         <Reveal>
           <SectionHeading
             eyebrow={eyebrow}

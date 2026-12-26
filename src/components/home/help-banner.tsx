@@ -6,7 +6,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 export function HelpBanner() {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-white/75 py-16 sm:py-20">
       <div className="container-page">
         <Reveal>
           <div className="on-dark relative overflow-hidden rounded-[2.5rem] bg-brand px-6 py-10 text-white shadow-[0_30px_80px_-40px_rgba(15,76,76,0.75)] sm:px-12 sm:py-14">

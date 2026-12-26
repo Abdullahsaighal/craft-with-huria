@@ -58,7 +58,7 @@ const occasions = [
 
 export function OccasionStrip() {
   return (
-    <section className="relative overflow-hidden bg-sand-light py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-sand-light/70 py-16 sm:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-dots opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]"

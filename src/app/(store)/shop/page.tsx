@@ -89,7 +89,7 @@ async function ShopContent({
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-line/70 bg-sand py-10 sm:py-12">
+      <section className="relative overflow-hidden border-b border-line/70 bg-sand/80 py-10 sm:py-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-dots opacity-30 [mask-image:linear-gradient(to_right,black,transparent_75%)]"
@@ -143,7 +143,7 @@ async function ShopContent({
         </div>
       </section>
 
-      <section className="bg-sand-light py-8 sm:py-10">
+      <section className="bg-sand-light/70 py-8 sm:py-10">
         <div className="container-page">
           <CategoryPills
             categories={categories}

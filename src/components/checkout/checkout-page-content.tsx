@@ -172,7 +172,7 @@ export function CheckoutPageContent({
 
   return (
     <div>
-      <section className="border-b border-line/70 bg-sand py-10 sm:py-12">
+      <section className="border-b border-line/70 bg-sand/80 py-10 sm:py-12">
         <div className="container-page">
           <nav
             aria-label="Breadcrumb"
@@ -203,7 +203,7 @@ export function CheckoutPageContent({
         </div>
       </section>
 
-      <section className="bg-sand-light py-8 sm:py-10">
+      <section className="bg-sand-light/70 py-8 sm:py-10">
         <div className="container-page">
           {redirectingTo ? (
             <div

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CategoryGrid } from "@/components/home/category-grid";
+import { CustomerLove } from "@/components/home/customer-love";
 import { EditorialBand } from "@/components/home/editorial-band";
 import { HelpBanner } from "@/components/home/help-banner";
 import { Hero } from "@/components/home/hero";
@@ -11,6 +12,7 @@ import { TrustBar } from "@/components/home/trust-bar";
 import { JsonLd } from "@/components/ui/json-ld";
 import { siteConfig } from "@/config/site";
 import { getCatalog } from "@/lib/catalog/get-catalog";
+import { getStorefrontReviews } from "@/lib/reviews/get-storefront-reviews";
 import { getStoreSettings } from "@/lib/settings/store-settings";
 
 export const metadata: Metadata = {
@@ -18,9 +20,14 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [{ products, categories }, settings] = await Promise.all([
+  const [
+    { products, categories },
+    settings,
+    { reviews: storefrontReviews, summary: storefrontReviewSummary },
+  ] = await Promise.all([
     getCatalog(),
     getStoreSettings(),
+    getStorefrontReviews(),
   ]);
 
   const baseUrl = siteConfig.url.replace(/\/+$/, "");
@@ -134,6 +141,10 @@ export default async function HomePage() {
           linkLabel="Shop best sellers"
         />
       ) : null}
+      <CustomerLove
+        reviews={storefrontReviews}
+        summary={storefrontReviewSummary}
+      />
       <HowItWorks />
       <HelpBanner />
     </>

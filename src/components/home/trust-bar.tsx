@@ -42,7 +42,7 @@ export function TrustBar({
   return (
     <section
       aria-label="Why shop with us"
-      className="relative overflow-hidden border-b border-line bg-white py-8 sm:py-10"
+      className="relative overflow-hidden border-b border-line/70 bg-white/75 py-8 sm:py-10"
     >
       <div
         aria-hidden="true"

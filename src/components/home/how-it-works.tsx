@@ -25,7 +25,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="relative overflow-hidden bg-sand-light py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-sand-light/70 py-16 sm:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-24 top-10 h-64 w-64 animate-blob rounded-full bg-accent-soft/70 blur-3xl"

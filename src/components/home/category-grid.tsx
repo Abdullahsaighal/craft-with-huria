@@ -13,10 +13,17 @@ export function CategoryGrid({
   products: Product[];
 }) {
   return (
-    <section id="categories" className="relative scroll-mt-24 overflow-hidden bg-white py-16 sm:py-20">
+    <section
+      id="categories"
+      className="relative scroll-mt-24 overflow-hidden bg-white/75 py-16 sm:py-20"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 top-10 h-72 w-72 animate-blob rounded-full bg-brand-soft/60 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 animate-blob-slow rounded-full bg-accent-soft/60 blur-3xl"
       />
       <div className="container-page relative">
         <Reveal>

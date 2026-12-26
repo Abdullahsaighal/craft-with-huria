@@ -4,6 +4,7 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { IntroSplash } from "@/components/layout/intro-splash";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { SiteAmbient } from "@/components/layout/site-ambient";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
@@ -30,7 +31,8 @@ export default async function StoreLayout({
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-sand-light">
+    <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-sand-light">
+      <SiteAmbient />
       <IntroSplash />
       <ScrollProgress />
       <a href="#main-content" className="skip-link">

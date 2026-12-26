@@ -171,7 +171,7 @@ async function ProductDetail({
   };
 
   return (
-    <div className="bg-sand-light">
+    <div className="bg-sand-light/75">
       <JsonLd data={productJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 

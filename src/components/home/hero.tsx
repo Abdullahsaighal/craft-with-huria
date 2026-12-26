@@ -45,7 +45,7 @@ export function Hero({
   const freeOnAll = freeDeliveryThreshold <= 0 || deliveryFee <= 0;
 
   return (
-    <section className="relative overflow-hidden bg-sand-light">
+    <section className="relative overflow-hidden bg-sand-light/70">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-paper opacity-90"
