@@ -40,11 +40,17 @@ export function MarqueeRibbon({
   return (
     <section
       aria-label="Store highlights"
-      className="on-dark overflow-hidden border-y border-white/10 bg-brand-dark py-3.5"
+      className="on-dark relative overflow-hidden border-y border-white/10 bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] py-3.5 animate-gradient"
     >
-      <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
-        {group(false)}
-        {group(true)}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-dots-light opacity-15"
+      />
+      <div className="marquee-mask relative overflow-hidden">
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+          {group(false)}
+          {group(true)}
+        </div>
       </div>
     </section>
   );

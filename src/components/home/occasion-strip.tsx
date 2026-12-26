@@ -78,15 +78,23 @@ export function OccasionStrip() {
               <Link
                 key={occasion.label}
                 href={occasion.href}
-                className="group relative flex flex-col items-start gap-4 overflow-hidden rounded-2xl border border-line/80 bg-white/85 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/20 hover:shadow-card sm:p-5"
+                className="group relative flex flex-col items-start gap-4 overflow-hidden rounded-2xl border border-line/80 bg-white/85 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/25 hover:shadow-card sm:p-5"
               >
                 <span
                   aria-hidden="true"
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 ${occasion.tone}`}
+                  className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent-soft/80 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-brand via-accent to-transparent transition-transform duration-500 group-hover:scale-x-100"
+                />
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-11 w-11 items-center justify-center rounded-2xl transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 ${occasion.tone}`}
                 >
                   <occasion.icon className="h-5 w-5" />
                 </span>
-                <span>
+                <span className="relative">
                   <span className="block text-sm font-semibold text-ink transition-colors group-hover:text-brand sm:text-[15px]">
                     {occasion.label}
                   </span>
@@ -96,7 +104,7 @@ export function OccasionStrip() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-full bg-sand text-ink-soft opacity-0 transition-all duration-300 group-hover:bg-brand group-hover:text-white group-hover:opacity-100"
+                  className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-full bg-sand text-ink-soft opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white group-hover:opacity-100"
                 >
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>

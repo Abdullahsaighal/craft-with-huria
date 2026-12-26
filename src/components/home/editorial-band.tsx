@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { RotatingBadge } from "@/components/layout/rotating-badge";
 import { Reveal } from "@/components/motion/reveal";
 
 const promises = [
@@ -18,11 +19,15 @@ export function EditorialBand() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-light/50 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-grain opacity-[0.12] mix-blend-overlay"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-accent/20 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 animate-blob rounded-full bg-brand-light/50 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 animate-blob-slow rounded-full bg-accent/20 blur-3xl"
       />
 
       <div className="container-page relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
@@ -34,8 +39,9 @@ export function EditorialBand() {
             />
             Our promise
           </p>
-          <h2 className="mt-4 max-w-2xl font-display text-3xl leading-[1.15] text-white sm:text-4xl lg:text-[2.6rem]">
-            Made with love, given with meaning.
+          <h2 className="mt-4 max-w-2xl font-display text-3xl leading-[1.15] text-white text-balance sm:text-4xl lg:text-[2.6rem]">
+            Made with love, given with{" "}
+            <span className="text-shine italic">meaning.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-sand/75 sm:text-base">
             We believe a gift should feel personal — not mass-produced. Every
@@ -71,13 +77,13 @@ export function EditorialBand() {
 
         <Reveal delay={0.1} className="lg:col-span-5">
           <div className="relative mx-auto max-w-md pb-8 lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-brand-light/30 shadow-2xl">
+            <div className="card-shine group relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-brand-light/30 shadow-2xl">
               <Image
                 src="/products/romantic-teddy-bouquet-combo-1.jpg"
                 alt="Handcrafted teddy bear, flower bouquet and chocolate gift combo"
                 fill
                 sizes="(min-width: 1024px) 32vw, 90vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
               <div
                 aria-hidden="true"
@@ -98,6 +104,9 @@ export function EditorialBand() {
             <div className="absolute -right-2 top-5 inline-flex items-center gap-2 rounded-2xl bg-white/95 px-3.5 py-2 text-[11px] font-semibold text-brand shadow-card backdrop-blur sm:-right-4">
               <Sparkles aria-hidden="true" className="h-4 w-4 text-accent" />
               100% handmade
+            </div>
+            <div className="absolute -bottom-4 -right-4 hidden sm:block">
+              <RotatingBadge id="editorial-badge-ring" />
             </div>
           </div>
         </Reveal>

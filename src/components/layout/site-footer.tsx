@@ -14,12 +14,30 @@ export function SiteFooter() {
     <footer className="on-dark relative overflow-hidden bg-gradient-to-b from-brand-dark to-[#072929] text-sand/80">
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent"
+      />
+      <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-dots-light opacity-20 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-grain opacity-[0.1] mix-blend-overlay"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-0 h-72 w-72 animate-blob rounded-full bg-accent/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-20 -left-16 h-72 w-72 animate-blob-slow rounded-full bg-brand-light/30 blur-3xl"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 select-none overflow-hidden text-center font-display text-[19vw] font-semibold leading-[0.8] tracking-tight text-white/[0.035]"
+      >
+        Craft with Huria
+      </span>
       <div className="container-page relative grid gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-16">
         <div className="lg:col-span-4">
           <Logo tone="light" />
@@ -76,7 +94,7 @@ export function SiteFooter() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="transition-colors hover:text-white"
+                      className="link-underline transition-colors hover:text-white"
                     >
                       {link.label}
                     </Link>

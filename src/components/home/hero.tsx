@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { RotatingBadge } from "@/components/layout/rotating-badge";
 import { siteConfig } from "@/config/site";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/types/catalog";
@@ -55,11 +56,15 @@ export function Hero({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-soft opacity-80 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-grain opacity-[0.14] mix-blend-multiply"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-brand-soft opacity-70 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 animate-blob rounded-full bg-accent-soft opacity-80 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 animate-blob-slow rounded-full bg-brand-soft opacity-70 blur-3xl"
       />
       <span
         aria-hidden="true"
@@ -90,11 +95,11 @@ export function Hero({
 
           <motion.h1
             {...rise(reduce, 0.08)}
-            className="mt-5 max-w-xl font-display text-[2.6rem] leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]"
+            className="mt-5 max-w-xl font-display text-[2.6rem] leading-[1.05] tracking-tight text-ink text-balance sm:text-5xl lg:text-[3.6rem]"
           >
             Handmade gifts for{" "}
             <span className="relative inline-block">
-              <em className="font-medium italic text-gradient-brand">
+              <em className="text-shine font-medium italic">
                 every celebration.
               </em>
               <svg
@@ -129,19 +134,27 @@ export function Hero({
           >
             <Link
               href="/shop"
-              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-7 text-sm font-semibold text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-lg"
+              className="group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-brand px-7 text-sm font-semibold text-white shadow-soft transition-all hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-lg"
             >
-              Shop the collection
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+              />
+              <span className="relative">Shop the collection</span>
               <ArrowRight
                 aria-hidden="true"
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                className="relative h-4 w-4 transition-transform group-hover:translate-x-1"
               />
             </Link>
             <Link
               href="/#categories"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/75 px-7 text-sm font-semibold text-ink backdrop-blur transition-colors hover:border-brand/40 hover:bg-white hover:text-brand"
+              className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/75 px-7 text-sm font-semibold text-ink backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white hover:text-brand"
             >
               Explore categories
+              <Sparkles
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-accent transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+              />
             </Link>
           </motion.div>
 
@@ -177,6 +190,9 @@ export function Hero({
               ease: [0.22, 1, 0.36, 1],
             }}
           >
+            <div className="absolute -top-8 left-1/2 z-20 hidden -translate-x-1/2 lg:block">
+              <RotatingBadge id="hero-badge-ring" />
+            </div>
             <div
               aria-hidden="true"
               className="absolute -inset-3 rotate-1 rounded-[2.25rem] bg-accent-soft/80 sm:-inset-4"
@@ -185,7 +201,7 @@ export function Hero({
               aria-hidden="true"
               className="absolute -inset-2 -rotate-2 rounded-[2.25rem] border border-brand/15"
             />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] bg-sand shadow-soft ring-1 ring-black/5 sm:aspect-[5/4] lg:aspect-[4/5]">
+            <div className="card-shine group relative aspect-[4/5] overflow-hidden rounded-[2.25rem] bg-sand shadow-soft ring-1 ring-black/5 sm:aspect-[5/4] lg:aspect-[4/5]">
               <Image
                 src={heroImage.url}
                 alt={heroImage.alt || product.name}

@@ -15,9 +15,16 @@ export function AnnouncementBar({
     : `Free delivery on orders over ${formatPrice(freeDeliveryThreshold)}`;
 
   return (
-    <div className="bg-brand text-sand-light">
-      <div className="container-page flex items-center justify-center gap-2 py-2 text-center text-xs font-medium tracking-wide sm:text-sm">
-        <Truck aria-hidden="true" className="hidden h-4 w-4 shrink-0 sm:block" />
+    <div className="relative overflow-hidden bg-gradient-to-r from-brand-dark via-brand to-brand-dark bg-[length:200%_100%] text-sand-light animate-gradient">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-dots-light opacity-10"
+      />
+      <div className="container-page relative flex items-center justify-center gap-2 py-2 text-center text-xs font-medium tracking-wide sm:text-sm">
+        <Truck
+          aria-hidden="true"
+          className="h-3.5 w-3.5 shrink-0 text-accent sm:h-4 sm:w-4"
+        />
         <p>
           {freeDeliveryMessage}
           <span aria-hidden="true" className="mx-2 text-sand/50">

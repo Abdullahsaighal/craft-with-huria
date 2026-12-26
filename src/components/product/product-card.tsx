@@ -12,20 +12,20 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="group relative flex h-full flex-col">
       <Link href={`/product/${product.slug}`} className="block rounded-2xl">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-sand shadow-sm ring-1 ring-black/5 transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-card">
+        <div className="card-shine relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-sand shadow-sm ring-1 ring-black/5 transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-card group-hover:ring-brand/10">
           {image ? (
             <Image
               src={image.url}
               alt={image.alt}
               fill
               sizes="(min-width: 1024px) 25vw, 50vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
             />
           ) : null}
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/35 via-ink/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
 
           <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
@@ -51,6 +51,13 @@ export function ProductCard({ product }: { product: Product }) {
 
           <span
             aria-hidden="true"
+            className="absolute bottom-3 left-3 translate-y-2 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-brand opacity-0 shadow-card backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+          >
+            View gift
+          </span>
+
+          <span
+            aria-hidden="true"
             className="absolute bottom-3 right-3 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white text-brand opacity-0 shadow-card transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
           >
             <ArrowUpRight className="h-4 w-4" />
@@ -58,10 +65,10 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         <div className="mt-3.5 px-0.5">
-          <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-dark sm:text-[11px]">
+          <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-dark transition-colors group-hover:text-accent sm:text-[11px]">
             <span
               aria-hidden="true"
-              className="h-1 w-1 rounded-full bg-accent"
+              className="h-1 w-1 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150"
             />
             {product.categoryName}
           </p>

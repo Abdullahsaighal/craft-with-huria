@@ -28,11 +28,11 @@ export function HowItWorks() {
     <section className="relative overflow-hidden bg-sand-light py-16 sm:py-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-accent-soft/70 blur-3xl"
+        className="pointer-events-none absolute -left-24 top-10 h-64 w-64 animate-blob rounded-full bg-accent-soft/70 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-brand-soft/80 blur-3xl"
+        className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 animate-blob-slow rounded-full bg-brand-soft/80 blur-3xl"
       />
       <div className="container-page relative">
         <Reveal>
@@ -48,15 +48,19 @@ export function HowItWorks() {
             {steps.map((step, index) => (
               <li
                 key={step.number}
-                className="group relative overflow-hidden rounded-3xl border border-line/80 bg-white/85 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-card sm:p-7"
+                className="group relative overflow-hidden rounded-3xl border border-line/80 bg-white/85 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/20 hover:shadow-card sm:p-7"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute right-5 top-4 font-display text-5xl font-semibold leading-none text-brand/10 transition-colors group-hover:text-brand/15"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-accent via-brand to-transparent transition-transform duration-500 group-hover:scale-x-100"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute right-5 top-4 font-display text-5xl font-semibold leading-none text-brand/10 transition-all duration-500 group-hover:-translate-y-1 group-hover:text-brand/15"
                 >
                   {step.number}
                 </span>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand transition-transform duration-300 group-hover:scale-110">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-soft to-white text-brand ring-1 ring-brand/10 transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110">
                   <step.icon aria-hidden="true" className="h-5 w-5" />
                 </span>
                 <h3 className="mt-5 font-display text-xl leading-snug text-ink">
