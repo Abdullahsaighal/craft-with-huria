@@ -123,7 +123,8 @@ export function SiteHeader({
   const closeMenu = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-sand-light/90 backdrop-blur-md">
+    <>
+      <header className="sticky top-0 z-40 border-b border-line/80 bg-sand-light/90 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-3 lg:h-[72px]">
         <div className="flex items-center gap-1.5 sm:gap-2">
           <button
@@ -365,11 +366,12 @@ export function SiteHeader({
           </button>
         </div>
       </div>
+      </header>
 
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="fixed inset-0 z-50 lg:hidden"
+            className="fixed inset-0 z-50 h-dvh overscroll-contain lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -387,7 +389,7 @@ export function SiteHeader({
               role="dialog"
               aria-modal="true"
               aria-label="Site menu"
-              className="absolute right-0 top-0 flex h-full w-[88%] max-w-sm flex-col bg-sand-light shadow-2xl"
+              className="absolute right-0 top-0 flex h-full max-h-dvh w-[88%] max-w-sm flex-col bg-sand-light shadow-2xl"
               initial={reduceMotion ? { opacity: 0 } : { x: "100%" }}
               animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { x: "100%" }}
@@ -409,7 +411,7 @@ export function SiteHeader({
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-5 py-5">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
                 <SearchForm
                   id="mobile-search"
                   onSubmitted={closeMenu}
@@ -538,6 +540,6 @@ export function SiteHeader({
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
