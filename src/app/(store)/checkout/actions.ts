@@ -1,6 +1,7 @@
 "use server";
 
 import { formatPrice } from "@/lib/format";
+import { notifyNewOrder } from "@/lib/notifications/order-notification";
 import { isUuid } from "@/lib/orders/lookup";
 import type {
   CouponApplyResult,
@@ -346,6 +347,8 @@ export async function placeOrderAction(
       postalCode: values.postalCode,
       notes: values.notes,
     };
+
+    await notifyNewOrder(success, items);
 
     return { error: null, fieldErrors: {}, success };
   } catch (error) {

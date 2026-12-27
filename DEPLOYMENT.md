@@ -72,6 +72,11 @@ Netlify dashboard mein: **Site configuration → Environment variables → Add a
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon / publishable key | Nahi (browser mein safe) |
 | `NEXT_PUBLIC_SITE_URL` | `https://YOUR-SITE.netlify.app` (ya aap ka custom domain) | Nahi |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service_role / secret key | **Haan — secret** (optional) |
+| `RESEND_API_KEY` | Resend API key (order email alerts) | **Haan — secret** (optional) |
+| `ORDER_NOTIFY_EMAIL` | Aap ki email jahan order alert jaye (multiple ho to comma se) | Nahi (optional) |
+| `ORDER_NOTIFY_FROM` | Sender email (Resend verified domain) | Nahi (optional) |
+| `WHATSAPP_CALLMEBOT_APIKEY` | CallMeBot API key (order WhatsApp alerts) | **Haan — secret** (optional) |
+| `WHATSAPP_NOTIFY_PHONE` | Aap ka WhatsApp number country code ke sath (e.g. `923196332334`) | Nahi (optional) |
 
 Zaroori batein:
 
@@ -80,6 +85,29 @@ Zaroori batein:
 - `NEXT_PUBLIC_` wale variables browser mein nazar aate hain — inmein sirf public keys dalein.
 - `SUPABASE_SERVICE_ROLE_KEY` ko kabhi `NEXT_PUBLIC_` na banayein aur kabhi screenshot/chat mein share na karein. Filhal website ke saare admin kaam logged-in user + RLS se hote hain, isliye ye key optional hai; agar add karein to secret mark karein.
 - Variables add karne ke baad **Deploys → Trigger deploy → Clear cache and deploy site** karein taake nayi values build mein aayein.
+
+### Naye order par email / WhatsApp alert (optional)
+
+Jab customer website se order place kare to aap ko **email** aur/ya **WhatsApp** par alert mil sakta hai. Dono channels alag alag hain — jo configure karenge sirf wohi chalega. Koi bhi set na ho to website normally kaam karti hai aur order admin panel (`/admin/orders`) mein nazar aata hai. Notification fail hone par bhi order place hota rehta hai (error sirf server logs mein aata hai).
+
+**Email alert (Resend — free tier):**
+
+1. [resend.com](https://resend.com) par account banayein → **API Keys** → nayi key banayein.
+2. Env vars add karein:
+   - `RESEND_API_KEY` = Resend API key (secret)
+   - `ORDER_NOTIFY_EMAIL` = jis email par alert chahiye (multiple ho to comma se: `a@example.com,b@example.com`)
+   - `ORDER_NOTIFY_FROM` = sender (optional). Default `onboarding@resend.dev` hai jo Resend testing mein sirf aap ki apni account email par bhej sakta hai. Apna domain verify kar ke `Craft with Huria <orders@yourdomain.com>` set karein.
+
+**WhatsApp alert (CallMeBot — personal WhatsApp, sab se aasan):**
+
+1. Apne phone mein `+34 644 51 95 23` ko contact save karein.
+2. WhatsApp par us number ko ye message bhejein: `I allow callmebot to send me messages`
+3. Bot reply mein API key dega.
+4. Env vars add karein:
+   - `WHATSAPP_CALLMEBOT_APIKEY` = bot wali API key (secret)
+   - `WHATSAPP_NOTIFY_PHONE` = aap ka WhatsApp number country code ke sath (optional; default `923196332334`)
+
+Local testing ke liye ye variables `.env.local` mein add karein aur `npm run dev` restart karein. Netlify par add karne ke baad **Clear cache and deploy** zaroor karein.
 
 ---
 

@@ -15,7 +15,7 @@ export const siteConfig = {
     number: "923196332334",
   },
   contact: {
-    email: "ABDULLAHSAIGAL93@GMAIL.COM.pk",
+    email: "abdullahsaighal93@gmail.com",
     phone: "+92 3196332334",
     address: "KARACHI,KARACHI, Pakistan",
     hours: "Mon – Sat, 10:00 AM – 7:00 PM (PKT)",

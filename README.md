@@ -28,8 +28,13 @@ npm run dev
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Haan (live DB ke liye) | Supabase anon / publishable key |
 | `NEXT_PUBLIC_SITE_URL` | Production mein haan | Public site URL (`https://your-domain.com`); default `http://localhost:3000` |
 | `SUPABASE_SERVICE_ROLE_KEY` | Optional | Server-only secret; current admin/storefront flows RLS + logged-in admin session use karte hain |
+| `RESEND_API_KEY` | Optional | Resend API key — naye order par email alert bhejne ke liye (server-only secret) |
+| `ORDER_NOTIFY_EMAIL` | Optional | Email address(es) jahan order alert jaye (comma se multiple) |
+| `ORDER_NOTIFY_FROM` | Optional | Email sender (Resend verified domain; default `onboarding@resend.dev`) |
+| `WHATSAPP_CALLMEBOT_APIKEY` | Optional | CallMeBot API key — naye order par WhatsApp alert bhejne ke liye (server-only secret) |
+| `WHATSAPP_NOTIFY_PHONE` | Optional | WhatsApp number with country code (default `923196332334`) |
 
-Keys ke baghair site sample catalog par chalti hai aur `/admin` login par redirect karta hai.
+Keys ke baghair site sample catalog par chalti hai aur `/admin` login par redirect karta hai. Order notification env vars optional hain — na hone par website normally kaam karti hai.
 
 ## Scripts
 
