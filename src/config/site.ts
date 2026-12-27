@@ -3,7 +3,7 @@ export const siteConfig = {
   shortName: "Huria",
   tagline: "Handmade gifts & handcrafted bouquets",
   description:
-    "Craft with Huria creates handmade gifts and handcrafted bouquets for every occasion across Pakistan. Cash on Delivery available.",
+    "Craft with Huria creates handmade gifts and handcrafted bouquets for every occasion across Pakistan. 50% advance payment confirms every order, with the rest Cash on Delivery.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   country: "Pakistan",
   currencyCode: "PKR",
@@ -23,6 +23,7 @@ export const siteConfig = {
   freeShippingThreshold: 5000,
   deliveryFee: 250,
   returnWindowDays: 7,
+  advancePaymentPercent: 50,
   legalUpdatedAt: "24 December 2026",
   deliveryEstimates: {
     standard: "3–5 working days",

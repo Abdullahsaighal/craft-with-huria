@@ -197,8 +197,9 @@ export function CheckoutPageContent({
             Checkout
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
-            Complete your order as a guest. Cash on Delivery and bank transfer
-            are available across Pakistan.
+            Complete your order as a guest. A 50% advance payment is required
+            to confirm every order; pay the rest on delivery. We&apos;ll share
+            payment details on WhatsApp.
           </p>
         </div>
       </section>

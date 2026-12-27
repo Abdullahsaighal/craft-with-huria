@@ -17,25 +17,22 @@ import { getStoreSettings } from "@/lib/settings/store-settings";
 
 export const metadata: Metadata = buildMetadata({
   title: "Shipping & Delivery",
-  description: `Delivery charges, timelines and tracking for ${siteConfig.name} orders across Pakistan. Cash on Delivery available.`,
+  description: `Delivery charges, timelines and tracking for ${siteConfig.name} orders across Pakistan. A ${siteConfig.advancePaymentPercent}% advance payment confirms your order, with the rest due on delivery.`,
   path: "/shipping",
 });
 
 const steps = [
   {
     title: "Place your order",
-    description:
-      "Checkout as a guest and choose Cash on Delivery or bank transfer. Your order is saved with a unique order number.",
+    description: `Checkout as a guest — a ${siteConfig.advancePaymentPercent}% advance payment is required to confirm every order. Your order is saved with a unique order number.`,
   },
   {
-    title: "We confirm and pack",
-    description:
-      "Our team confirms your order on WhatsApp and carefully packs it within 24–48 hours (Monday to Saturday).",
+    title: "Pay advance & we pack",
+    description: `Our team shares Easypaisa, JazzCash or bank transfer details on WhatsApp, confirms your ${siteConfig.advancePaymentPercent}% advance, then carefully packs your order within 24–48 hours (Monday to Saturday).`,
   },
   {
     title: "Courier delivers",
-    description:
-      "The courier calls the phone number you gave us before arriving. For COD orders, pay in cash on delivery.",
+    description: `The courier calls the phone number you gave us before arriving. For COD orders, pay the remaining ${100 - siteConfig.advancePaymentPercent}% balance in cash on delivery.`,
   },
   {
     title: "Track any time",
@@ -84,7 +81,7 @@ export default async function ShippingPage() {
       <PageHero
         eyebrow="Delivery info"
         title="Shipping & delivery"
-        description={`Everything you need to know about getting your order to your door — delivered across ${siteConfig.country} with Cash on Delivery available.`}
+        description={`Everything you need to know about getting your order to your door — delivered across ${siteConfig.country}, with ${siteConfig.advancePaymentPercent}% advance payment to confirm and the rest on delivery.`}
         breadcrumb="Shipping & Delivery"
         path="/shipping"
       />

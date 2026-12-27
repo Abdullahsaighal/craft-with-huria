@@ -277,9 +277,17 @@ export function ProductPurchasePanel({ product }: { product: Product }) {
               : "Order on WhatsApp"}
           </a>
         </div>
-        <p className="mt-3 flex items-center gap-1.5 text-xs text-ink-soft">
-          <ShieldCheck aria-hidden="true" className="h-4 w-4 text-brand" />
-          Cash on Delivery available across Pakistan.
+        <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-ink-soft">
+          <ShieldCheck
+            aria-hidden="true"
+            className="mt-0.5 h-4 w-4 shrink-0 text-brand"
+          />
+          <span>
+            {siteConfig.advancePaymentPercent}% advance payment is required to
+            confirm every order — remaining{" "}
+            {100 - siteConfig.advancePaymentPercent}% is Cash on Delivery.
+            We&apos;ll share payment details on WhatsApp.
+          </span>
         </p>
       </div>
     </div>

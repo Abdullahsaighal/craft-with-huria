@@ -113,6 +113,9 @@ export function SiteFooter() {
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full border border-white/15 px-3 py-1">
+              {siteConfig.advancePaymentPercent}% Advance Payment
+            </span>
+            <span className="rounded-full border border-white/15 px-3 py-1">
               Cash on Delivery
             </span>
             <span className="rounded-full border border-white/15 px-3 py-1">

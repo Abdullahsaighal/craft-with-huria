@@ -18,6 +18,7 @@ import { QuantityStepper } from "@/components/cart/quantity-stepper";
 import { siteConfig } from "@/config/site";
 import { trapTabKey } from "@/lib/a11y/focus";
 import { formatPrice } from "@/lib/format";
+import { getAdvancePaymentAmount } from "@/lib/payments/advance";
 import {
   clearLastAdded,
   closeCart,
@@ -335,7 +336,10 @@ export function CartDrawer({
                     </span>
                   </div>
                   <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
-                    Delivery fee and coupons are calculated at checkout.
+                    Delivery fee and coupons are calculated at checkout.{" "}
+                    {siteConfig.advancePaymentPercent}% advance (approx.{" "}
+                    {formatPrice(getAdvancePaymentAmount(subtotal))}) is
+                    required to confirm your order.
                   </p>
 
                   <div className="mt-4 grid gap-2.5">

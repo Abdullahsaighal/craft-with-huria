@@ -33,7 +33,7 @@ import {
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 const SHOP_DESCRIPTION =
-  "Browse handmade gifts, handcrafted bouquets and thoughtful gift sets from Craft with Huria. Filter by category, price and availability. Cash on Delivery across Pakistan.";
+  "Browse handmade gifts, handcrafted bouquets and thoughtful gift sets from Craft with Huria. Filter by category, price and availability. 50% advance payment required; Cash on Delivery across Pakistan.";
 
 export const metadata: Metadata = buildMetadata({
   title: "All Gifts",

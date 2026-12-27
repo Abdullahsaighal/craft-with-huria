@@ -12,6 +12,7 @@ import {
   Heart,
   Menu,
   MessageCircle,
+  PackageSearch,
   Search,
   ShoppingBag,
   X,
@@ -29,7 +30,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 import type { Category, Product } from "@/types/catalog";
 
 const iconButtonClass =
-  "inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-brand-soft hover:text-brand";
+  "h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-brand-soft hover:text-brand";
 
 function SearchForm({
   id,
@@ -134,7 +135,7 @@ export function SiteHeader({
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className={`${iconButtonClass} -ml-2 lg:hidden`}
+            className={`${iconButtonClass} -ml-2 inline-flex lg:hidden`}
           >
             <Menu aria-hidden="true" className="h-5 w-5" />
           </button>
@@ -250,8 +251,9 @@ export function SiteHeader({
                         </div>
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-white/60 px-6 py-3">
                           <p className="text-xs text-ink-soft sm:text-sm">
-                            Handmade gifts &amp; bouquets — Cash on Delivery
-                            across Pakistan
+                            Handmade gifts &amp; bouquets —{" "}
+                            {siteConfig.advancePaymentPercent}% advance, rest
+                            Cash on Delivery
                           </p>
                           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium">
                             <Link
@@ -315,9 +317,20 @@ export function SiteHeader({
           <Link
             href="/shop"
             aria-label="Search products"
-            className={`${iconButtonClass} xl:hidden`}
+            className={`${iconButtonClass} inline-flex xl:hidden`}
           >
             <Search aria-hidden="true" className="h-5 w-5" />
+          </Link>
+          <Link
+            href="/track-order"
+            aria-label="Track your order"
+            title="Track your order"
+            aria-current={isActive("/track-order") ? "page" : undefined}
+            className={`${iconButtonClass} hidden sm:inline-flex ${
+              isActive("/track-order") ? "bg-brand-soft text-brand" : ""
+            }`}
+          >
+            <PackageSearch aria-hidden="true" className="h-5 w-5" />
           </Link>
           <Link
             href="/wishlist"
@@ -352,7 +365,7 @@ export function SiteHeader({
             }
             aria-haspopup="dialog"
             aria-expanded={cartOpen}
-            className={`${iconButtonClass} relative`}
+            className={`${iconButtonClass} relative inline-flex`}
           >
             <ShoppingBag aria-hidden="true" className="h-5 w-5" />
             {cartCount > 0 ? (
@@ -405,7 +418,7 @@ export function SiteHeader({
                   onClick={closeMenu}
                   aria-label="Close menu"
                   autoFocus
-                  className={iconButtonClass}
+                  className={`${iconButtonClass} inline-flex`}
                 >
                   <X aria-hidden="true" className="h-5 w-5" />
                 </button>
@@ -444,6 +457,29 @@ export function SiteHeader({
                     })}
                   </ul>
                 </nav>
+
+                <Link
+                  href="/track-order"
+                  onClick={closeMenu}
+                  aria-current={isActive("/track-order") ? "page" : undefined}
+                  className={`mt-4 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold transition-colors ${
+                    isActive("/track-order")
+                      ? "border-brand/30 bg-brand-soft text-brand"
+                      : "border-accent/25 bg-accent-soft/50 text-ink hover:border-accent/50 hover:bg-accent-soft"
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <PackageSearch
+                      aria-hidden="true"
+                      className="h-4 w-4 text-brand"
+                    />
+                    Track Your Order
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-brand">
+                    Live status
+                    <ChevronRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
 
                 {categories.length > 0 ? (
                   <div className="mt-6">

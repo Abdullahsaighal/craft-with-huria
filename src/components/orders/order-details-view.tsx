@@ -19,6 +19,11 @@ import { OrderItemsList } from "@/components/orders/order-items-list";
 import { OrderPaymentPanel } from "@/components/orders/order-payment-panel";
 import { formatPrice } from "@/lib/format";
 import {
+  ADVANCE_PAYMENT_PERCENT,
+  getAdvancePaymentAmount,
+  getRemainingPaymentAmount,
+} from "@/lib/payments/advance";
+import {
   formatOrderDate,
   getOrderProgressIndex,
   orderProgressSteps,
@@ -61,6 +66,11 @@ export function OrderDetailsView({ order, variant }: OrderDetailsViewProps) {
   const statusLabel = orderStatusLabels[order.orderStatus];
   const paymentStatusLabel = paymentStatusLabels[order.paymentStatus];
   const paymentMethodLabel = paymentMethodLabels[order.paymentMethod];
+  const advanceAmount = getAdvancePaymentAmount(order.total);
+  const remainingAmount = getRemainingPaymentAmount(order.total);
+  const showAdvanceSummary =
+    !isCancelled &&
+    (order.paymentStatus === "pending" || order.paymentStatus === "failed");
   const headline = isConfirmation
     ? isCancelled
       ? "This order was cancelled"
@@ -69,7 +79,9 @@ export function OrderDetailsView({ order, variant }: OrderDetailsViewProps) {
   const intro = isConfirmation
     ? isCancelled
       ? "This order has been cancelled. Please contact us on WhatsApp if you have any questions."
-      : `Hi ${order.customerName}, your order has been placed successfully. Our team will contact you on ${order.customerPhone} to confirm the delivery details.`
+      : order.paymentStatus === "paid"
+        ? `Hi ${order.customerName}, your order has been placed successfully and your payment is confirmed. Our team will contact you on ${order.customerPhone} about delivery.`
+        : `Hi ${order.customerName}, your order has been placed successfully. A ${ADVANCE_PAYMENT_PERCENT}% advance of ${formatPrice(advanceAmount)} is required to confirm it — our team will share payment details on WhatsApp at ${order.customerPhone}. The remaining ${formatPrice(remainingAmount)} is paid on delivery.`
     : "Here are the latest details for your order. We update this page as your parcel moves.";
   const paymentStatusClass =
     order.paymentStatus === "paid"
@@ -347,6 +359,29 @@ export function OrderDetailsView({ order, variant }: OrderDetailsViewProps) {
               </dd>
             </div>
           </dl>
+
+          {showAdvanceSummary ? (
+            <div className="mt-4 rounded-2xl border border-accent/25 bg-accent-soft/50 p-3 text-xs text-ink">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-ink-soft">
+                  Advance ({ADVANCE_PAYMENT_PERCENT}%)
+                </span>
+                <span className="font-semibold">
+                  {formatPrice(advanceAmount)}
+                </span>
+              </div>
+              <div className="mt-1.5 flex items-center justify-between gap-3">
+                <span className="text-ink-soft">
+                  {order.paymentMethod === "cod"
+                    ? "Balance on delivery"
+                    : "Balance after advance"}
+                </span>
+                <span className="font-semibold">
+                  {formatPrice(remainingAmount)}
+                </span>
+              </div>
+            </div>
+          ) : null}
 
           <p className="mt-3 text-[11px] leading-relaxed text-ink-soft">
             All amounts are in PKR.

@@ -8,10 +8,13 @@ import {
   MessageCircle,
   Package,
   Search,
+  ShieldCheck,
+  Wallet,
 } from "lucide-react";
 import { OrderDetailsView } from "@/components/orders/order-details-view";
 import { siteConfig } from "@/config/site";
 import { trackOrderAction } from "@/app/(store)/track-order/actions";
+import { ADVANCE_PAYMENT_PERCENT } from "@/lib/payments/advance";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import type { TrackOrderState } from "@/types/orders";
 
@@ -20,7 +23,7 @@ interface TrackOrderFormProps {
 }
 
 const inputBase =
-  "w-full rounded-xl border bg-sand-light/60 px-4 text-sm text-ink placeholder:text-ink-soft/60 transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15";
+  "w-full rounded-xl border bg-white px-4 text-sm text-ink placeholder:text-ink-soft/60 transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15";
 
 function inputClass(hasError: boolean) {
   return `${inputBase} h-11 ${
@@ -129,19 +132,32 @@ export function TrackOrderForm({
           void handleSubmit(event);
         }}
         noValidate
-        className="rounded-3xl border border-line bg-white p-5 shadow-card sm:p-8"
+        className="relative overflow-hidden rounded-[2rem] border border-line bg-white p-5 shadow-card sm:p-8"
       >
-        <div className="flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-            <Package aria-hidden="true" className="h-5 w-5" />
-          </span>
-          <div>
-            <h2 className="font-display text-2xl text-ink">Find your order</h2>
-            <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-              Enter your order number and the phone number or email you used at
-              checkout.
-            </p>
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand via-accent to-brand-light"
+        />
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brand-light text-white shadow-[0_12px_30px_-14px_rgba(15,76,76,0.8)]">
+              <Package aria-hidden="true" className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="font-display text-2xl text-ink sm:text-[1.7rem]">
+                Find your order
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                Enter your order number and the phone number or email you used
+                at checkout to see delivery progress, advance payment and
+                balance.
+              </p>
+            </div>
           </div>
+          <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-line bg-sand-light/70 px-3 py-1.5 text-[11px] font-semibold text-ink-soft sm:inline-flex">
+            <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 text-brand" />
+            Secure lookup
+          </span>
         </div>
 
         {state.error ? (
@@ -158,7 +174,7 @@ export function TrackOrderForm({
           </div>
         ) : null}
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <div className="mt-5 grid gap-4 rounded-2xl border border-line/70 bg-sand-light/50 p-4 sm:grid-cols-2 sm:p-5">
           <div>
             <label
               htmlFor="track-order-number"
@@ -224,7 +240,7 @@ export function TrackOrderForm({
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-brand-dark px-6 text-sm font-semibold text-white shadow-[0_16px_35px_-18px_rgba(15,76,76,0.9)] transition-all hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-18px_rgba(15,76,76,0.9)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto"
           >
             {isPending ? (
               <>
@@ -246,6 +262,21 @@ export function TrackOrderForm({
             WhatsApp messages.
           </p>
         </div>
+
+        <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-accent/25 bg-accent-soft/40 px-4 py-3 text-xs leading-relaxed text-ink-soft">
+          <Wallet
+            aria-hidden="true"
+            className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark"
+          />
+          <span>
+            <span className="font-semibold text-ink">
+              {ADVANCE_PAYMENT_PERCENT}% advance payment required:
+            </span>{" "}
+            every order is confirmed after the advance is received, with the
+            remaining {100 - ADVANCE_PAYMENT_PERCENT}% paid on delivery. We
+            share Easypaisa, JazzCash or bank details on WhatsApp.
+          </span>
+        </div>
       </form>
 
       {state.status === "found" && state.order ? (
@@ -255,16 +286,25 @@ export function TrackOrderForm({
       ) : null}
 
       {state.status !== "found" ? (
-        <div className="rounded-3xl border border-dashed border-line bg-sand/50 p-5 sm:p-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-display text-lg text-ink">
-                Need help finding your order?
-              </h2>
-              <p className="mt-1 max-w-xl text-xs leading-relaxed text-ink-soft">
-                Message us on WhatsApp with the name and phone number you used
-                at checkout, and we&apos;ll look it up for you.
-              </p>
+        <div className="relative overflow-hidden rounded-[2rem] border border-brand/10 bg-gradient-to-br from-white to-brand-soft/40 p-5 shadow-card sm:p-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/10 blur-2xl"
+          />
+          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-whatsapp/10 text-whatsapp">
+                <MessageCircle aria-hidden="true" className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="font-display text-lg text-ink">
+                  Need help finding your order?
+                </h2>
+                <p className="mt-1 max-w-xl text-xs leading-relaxed text-ink-soft">
+                  Message us on WhatsApp with the name and phone number you
+                  used at checkout, and we&apos;ll look it up for you.
+                </p>
+              </div>
             </div>
             <a
               href={getWhatsAppUrl(
@@ -272,7 +312,7 @@ export function TrackOrderForm({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-whatsapp px-5 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-dark"
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-whatsapp px-5 text-sm font-semibold text-white shadow-[0_14px_30px_-16px_rgba(37,211,102,0.9)] transition-all hover:-translate-y-0.5 hover:bg-whatsapp-dark"
             >
               <MessageCircle aria-hidden="true" className="h-4 w-4" />
               Chat on WhatsApp

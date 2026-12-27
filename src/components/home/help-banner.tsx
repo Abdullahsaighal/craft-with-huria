@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, MessageCircle, Sparkles } from "lucide-react";
+import { Clock, MessageCircle, PackageSearch, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
@@ -48,15 +48,16 @@ export function HelpBanner() {
                   <span className="text-shine italic">one message away.</span>
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-sand/80 sm:text-base">
-                  Ask us about gift options, delivery times or anything else —
-                  our team replies during store hours.
+                  Ask us about gift options, {siteConfig.advancePaymentPercent}%
+                  advance payment, delivery times or anything else — our team
+                  replies during store hours.
                 </p>
                 <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-medium text-sand/90 backdrop-blur-sm">
                   <Clock aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
                   {siteConfig.contact.hours}
                 </p>
               </div>
-              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col">
                 <a
                   href={getWhatsAppUrl()}
                   target="_blank"
@@ -73,6 +74,16 @@ export function HelpBanner() {
                   />
                   <span className="relative">Chat on WhatsApp</span>
                 </a>
+                <Link
+                  href="/track-order"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-brand transition-all hover:-translate-y-0.5 hover:bg-sand"
+                >
+                  <PackageSearch
+                    aria-hidden="true"
+                    className="h-4 w-4 text-accent-dark"
+                  />
+                  Track your order
+                </Link>
                 <Link
                   href="/contact"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10"

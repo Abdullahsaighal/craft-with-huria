@@ -296,7 +296,8 @@ async function ProductDetail({
                 <div>
                   <p className="font-semibold">Cash on Delivery</p>
                   <p className="mt-0.5 text-xs text-ink-soft">
-                    Pay when it arrives
+                    {siteConfig.advancePaymentPercent}% advance, rest on
+                    delivery
                   </p>
                 </div>
               </li>

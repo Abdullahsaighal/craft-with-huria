@@ -11,9 +11,9 @@ import {
   Loader2,
   Lock,
   MessageCircle,
-  ShieldCheck,
   Tag,
   Truck,
+  Wallet,
   X,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -26,6 +26,11 @@ import {
   type CheckoutFormValues,
 } from "@/lib/checkout/validation";
 import { formatPrice } from "@/lib/format";
+import {
+  ADVANCE_PAYMENT_PERCENT,
+  getAdvancePaymentAmount,
+  getRemainingPaymentAmount,
+} from "@/lib/payments/advance";
 import {
   getCartItemKey,
   type CartItem,
@@ -123,6 +128,8 @@ export function CheckoutForm({
   const couponMinNotMet = Boolean(
     appliedCoupon && subtotal < appliedCoupon.minOrderAmount,
   );
+  const advanceAmount = getAdvancePaymentAmount(total);
+  const remainingAmount = getRemainingPaymentAmount(total);
 
   function updateField<K extends keyof CheckoutFormValues>(
     field: K,
@@ -547,7 +554,9 @@ export function CheckoutForm({
             Payment method
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-            No online card payment needed. Choose what works for you.
+            A {ADVANCE_PAYMENT_PERCENT}% advance payment is required to confirm
+            every order. Our team shares Easypaisa, JazzCash or bank transfer
+            details on WhatsApp.
           </p>
 
           <div
@@ -582,7 +591,8 @@ export function CheckoutForm({
                   Cash on Delivery
                 </span>
                 <span className="mt-1 block text-xs leading-relaxed text-ink-soft">
-                  Pay in cash when your order reaches your door.
+                  Pay {ADVANCE_PAYMENT_PERCENT}% advance to confirm, then the
+                  rest in cash at your door.
                 </span>
               </span>
             </label>
@@ -611,7 +621,8 @@ export function CheckoutForm({
                   Bank Transfer
                 </span>
                 <span className="mt-1 block text-xs leading-relaxed text-ink-soft">
-                  Transfer the amount to our bank account before dispatch.
+                  Send the {ADVANCE_PAYMENT_PERCENT}% advance by bank transfer;
+                  remaining on delivery.
                 </span>
               </span>
             </label>
@@ -621,61 +632,72 @@ export function CheckoutForm({
             message={fieldErrors.paymentMethod}
           />
 
-          {form.paymentMethod === "bank_transfer" ? (
-            <div className="mt-4 rounded-2xl border border-accent/25 bg-accent-soft/50 p-4 text-xs leading-relaxed text-ink">
-              <p className="text-sm font-semibold text-ink">Bank details</p>
-              {bankConfigured ? (
-                <dl className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div className="mt-4 rounded-2xl border border-accent/25 bg-accent-soft/50 p-4 text-xs leading-relaxed text-ink">
+            <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+              <Wallet
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 text-accent-dark"
+              />
+              {ADVANCE_PAYMENT_PERCENT}% advance payment required
+            </p>
+            <dl className="mt-3 grid gap-2 sm:grid-cols-2">
+              <div className="rounded-xl bg-white/75 p-3">
+                <dt className="text-[11px] text-ink-soft">
+                  Advance to pay now
+                </dt>
+                <dd className="mt-0.5 font-display text-xl text-ink">
+                  {formatPrice(advanceAmount)}
+                </dd>
+              </div>
+              <div className="rounded-xl bg-white/75 p-3">
+                <dt className="text-[11px] text-ink-soft">
+                  {form.paymentMethod === "cod"
+                    ? "Balance on delivery"
+                    : "Balance after advance"}
+                </dt>
+                <dd className="mt-0.5 font-display text-xl text-ink">
+                  {formatPrice(remainingAmount)}
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-3 text-ink-soft">
+              Send the advance payment receipt on WhatsApp with your order
+              number. Our team will share Easypaisa, JazzCash or bank transfer
+              details on WhatsApp and confirm your order once the advance is
+              received.{" "}
+              {form.paymentMethod === "cod"
+                ? `The remaining ${formatPrice(remainingAmount)} is paid in cash when your order arrives.`
+                : `The remaining ${formatPrice(remainingAmount)} can be paid on delivery or by bank transfer.`}
+            </p>
+            {form.paymentMethod === "bank_transfer" && bankConfigured ? (
+              <dl className="mt-3 grid gap-2 rounded-xl border border-accent/20 bg-white/75 p-3 sm:grid-cols-2">
+                <div>
+                  <dt className="text-[11px] text-ink-soft">Bank</dt>
+                  <dd className="font-semibold">{bank.bankName}</dd>
+                </div>
+                {bank.accountTitle ? (
                   <div>
-                    <dt className="text-[11px] text-ink-soft">Bank</dt>
-                    <dd className="font-semibold">{bank.bankName}</dd>
+                    <dt className="text-[11px] text-ink-soft">Account title</dt>
+                    <dd className="font-semibold">{bank.accountTitle}</dd>
                   </div>
-                  {bank.accountTitle ? (
-                    <div>
-                      <dt className="text-[11px] text-ink-soft">
-                        Account title
-                      </dt>
-                      <dd className="font-semibold">{bank.accountTitle}</dd>
-                    </div>
-                  ) : null}
+                ) : null}
+                <div>
+                  <dt className="text-[11px] text-ink-soft">Account number</dt>
+                  <dd className="break-all font-mono font-semibold">
+                    {bank.accountNumber}
+                  </dd>
+                </div>
+                {bank.iban ? (
                   <div>
-                    <dt className="text-[11px] text-ink-soft">
-                      Account number
-                    </dt>
+                    <dt className="text-[11px] text-ink-soft">IBAN</dt>
                     <dd className="break-all font-mono font-semibold">
-                      {bank.accountNumber}
+                      {bank.iban}
                     </dd>
                   </div>
-                  {bank.iban ? (
-                    <div>
-                      <dt className="text-[11px] text-ink-soft">IBAN</dt>
-                      <dd className="break-all font-mono font-semibold">
-                        {bank.iban}
-                      </dd>
-                    </div>
-                  ) : null}
-                </dl>
-              ) : (
-                <p className="mt-1">
-                  Our team will share our bank account details with you on
-                  WhatsApp right after you place the order.
-                </p>
-              )}
-              <p className="mt-2 text-ink-soft">
-                Your order is confirmed once the transfer is received. Share
-                the payment receipt on WhatsApp with your order number.
-              </p>
-            </div>
-          ) : (
-            <p className="mt-4 flex items-start gap-2 rounded-2xl bg-brand-soft/50 p-4 text-xs leading-relaxed text-ink">
-              <ShieldCheck
-                aria-hidden="true"
-                className="mt-0.5 h-4 w-4 shrink-0 text-brand"
-              />
-              Please keep the exact amount ready when the rider arrives. Our
-              team will call you to confirm before dispatch.
-            </p>
-          )}
+                ) : null}
+              </dl>
+            ) : null}
+          </div>
         </section>
       </div>
 
@@ -890,6 +912,23 @@ export function CheckoutForm({
           </span>
         </div>
 
+        <div className="mt-3 rounded-2xl border border-accent/25 bg-accent-soft/50 p-3 text-xs text-ink">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-ink-soft">
+              Advance ({ADVANCE_PAYMENT_PERCENT}%)
+            </span>
+            <span className="font-semibold">{formatPrice(advanceAmount)}</span>
+          </div>
+          <div className="mt-1.5 flex items-center justify-between gap-3">
+            <span className="text-ink-soft">
+              {form.paymentMethod === "cod"
+                ? "Balance on delivery"
+                : "Balance after advance"}
+            </span>
+            <span className="font-semibold">{formatPrice(remainingAmount)}</span>
+          </div>
+        </div>
+
         {outOfStock ? (
           <div
             role="alert"
@@ -922,7 +961,9 @@ export function CheckoutForm({
         </button>
         <p className="mt-2 text-center text-[11px] leading-relaxed text-ink-soft">
           Final prices, delivery charges and discounts are verified on our
-          server. No payment is taken on this page.
+          server. No card payment is taken on this page — pay the{" "}
+          {ADVANCE_PAYMENT_PERCENT}% advance via WhatsApp after placing your
+          order.
         </p>
 
         <a

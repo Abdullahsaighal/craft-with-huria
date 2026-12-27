@@ -47,7 +47,8 @@ const sections: LegalSectionData[] = [
   {
     title: "Payment",
     paragraphs: [
-      "We accept Cash on Delivery and bank transfer. With Cash on Delivery, you pay the courier in cash when your order arrives. With bank transfer, your order remains pending until we verify your payment; please share your transfer receipt on WhatsApp to help us confirm it quickly. Please do not send payment to any account other than the bank details we provide directly.",
+      "Every order requires a 50% advance payment of the order total to confirm it. We accept advance payment via Easypaisa, JazzCash or bank transfer; our team shares the payment details on WhatsApp after you place your order. Send your payment receipt on WhatsApp with your order number. Your order is confirmed once the advance is received.",
+      "The remaining 50% balance is paid on delivery for Cash on Delivery orders, or by bank transfer. For bank transfer orders, your order remains pending until we verify your payment. Please do not send payment to any account other than the payment details we provide directly on WhatsApp.",
     ],
   },
   {

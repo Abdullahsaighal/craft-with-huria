@@ -125,7 +125,9 @@ export function Hero({
           >
             Handcrafted bouquets, thoughtful gift sets and little surprises —
             made with love for the people you care about across{" "}
-            {siteConfig.country}, delivered to your door with Cash on Delivery.
+            {siteConfig.country}, delivered to your door with a{" "}
+            {siteConfig.advancePaymentPercent}% advance payment and the rest
+            Cash on Delivery.
           </motion.p>
 
           <motion.div
@@ -164,7 +166,7 @@ export function Hero({
           >
             <li className="inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-white/75 px-3.5 py-1.5">
               <Check aria-hidden="true" className="h-3.5 w-3.5 text-brand" />
-              Cash on Delivery
+              {siteConfig.advancePaymentPercent}% advance · Cash on Delivery
             </li>
             <li className="inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-white/75 px-3.5 py-1.5">
               <Check aria-hidden="true" className="h-3.5 w-3.5 text-brand" />
@@ -219,7 +221,7 @@ export function Hero({
                   aria-hidden="true"
                   className="h-3.5 w-3.5 text-accent"
                 />
-                Cash on Delivery
+                {siteConfig.advancePaymentPercent}% advance · Cash on Delivery
               </div>
               <div className="absolute left-4 top-4 inline-flex items-center gap-2.5 rounded-2xl bg-white/95 py-2 pl-2 pr-3.5 shadow-card backdrop-blur">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-brand-soft text-brand">

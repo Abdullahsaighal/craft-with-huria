@@ -45,7 +45,7 @@ const sections: LegalSectionData[] = [
   {
     title: "Payments",
     paragraphs: [
-      "We do not collect or store card numbers on this website. If you choose Cash on Delivery, you pay the courier in cash when your order arrives. If you choose bank transfer, you send payment directly through your bank and share the transfer receipt with our team; we only keep the information needed to confirm and reconcile your payment.",
+      "We do not collect or store card numbers on this website and take no online card payment. Every order requires a 50% advance payment, which you send via Easypaisa, JazzCash or bank transfer using the details our team shares on WhatsApp; the remaining 50% is paid on delivery or by bank transfer. You share your payment receipt with our team on WhatsApp, and we only keep the information needed to confirm and reconcile your payment.",
     ],
   },
   {

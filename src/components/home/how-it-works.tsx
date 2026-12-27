@@ -1,6 +1,7 @@
 import { PenLine, ShoppingBag, Truck } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { siteConfig } from "@/config/site";
 
 const steps = [
   {
@@ -18,7 +19,7 @@ const steps = [
   {
     number: "03",
     title: "Delivered with love",
-    text: "We hand-pack your gift and deliver it across Pakistan with Cash on Delivery.",
+    text: `We hand-pack your gift and deliver it across Pakistan — pay a ${siteConfig.advancePaymentPercent}% advance to confirm, with the rest Cash on Delivery.`,
     icon: Truck,
   },
 ];

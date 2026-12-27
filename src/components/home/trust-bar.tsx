@@ -25,7 +25,7 @@ export function TrustBar({
     {
       icon: Wallet,
       title: "Cash on Delivery",
-      text: "Pay at your doorstep, or by bank transfer.",
+      text: `Pay ${siteConfig.advancePaymentPercent}% advance to confirm, rest in cash at your door.`,
     },
     {
       icon: RotateCcw,
@@ -35,7 +35,7 @@ export function TrustBar({
     {
       icon: ShieldCheck,
       title: "Secure checkout",
-      text: "Prices and stock verified on our server.",
+      text: `${siteConfig.advancePaymentPercent}% advance via WhatsApp receipt; prices verified on our server.`,
     },
   ];
 

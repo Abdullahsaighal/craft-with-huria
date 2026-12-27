@@ -31,9 +31,12 @@ export function AnnouncementBar({
             •
           </span>
           <span className="hidden sm:inline">
-            Cash on Delivery available across {siteConfig.country}
+            {siteConfig.advancePaymentPercent}% advance payment required · Cash
+            on Delivery across {siteConfig.country}
           </span>
-          <span className="sm:hidden">Cash on Delivery available</span>
+          <span className="sm:hidden">
+            {siteConfig.advancePaymentPercent}% advance · Cash on Delivery
+          </span>
         </p>
       </div>
     </div>

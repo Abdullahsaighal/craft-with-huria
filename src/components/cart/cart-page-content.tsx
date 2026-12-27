@@ -16,6 +16,10 @@ import { siteConfig } from "@/config/site";
 import { calculateDeliveryFee } from "@/lib/checkout/pricing";
 import { formatPrice } from "@/lib/format";
 import {
+  getAdvancePaymentAmount,
+  getRemainingPaymentAmount,
+} from "@/lib/payments/advance";
+import {
   getCartCount,
   getCartItemKey,
   getCartSubtotal,
@@ -46,6 +50,8 @@ export function CartPageContent({
     freeDeliveryThreshold,
   );
   const estimatedTotal = subtotal + estimatedDeliveryFee;
+  const estimatedAdvance = getAdvancePaymentAmount(estimatedTotal);
+  const estimatedBalance = getRemainingPaymentAmount(estimatedTotal);
   const freeDeliveryUnlocked =
     threshold > 0 ? subtotal >= threshold : subtotal > 0;
   const remainingForFree =
@@ -324,6 +330,23 @@ export function CartPageContent({
                   <span className="font-display text-2xl text-ink">
                     {formatPrice(estimatedTotal)}
                   </span>
+                </div>
+                <div className="mt-4 rounded-xl border border-accent/25 bg-accent-soft/50 p-3 text-xs leading-relaxed text-ink">
+                  <p className="font-semibold">
+                    {siteConfig.advancePaymentPercent}% advance payment
+                    required
+                  </p>
+                  <p className="mt-1 text-ink-soft">
+                    Pay{" "}
+                    <span className="font-semibold text-ink">
+                      {formatPrice(estimatedAdvance)}
+                    </span>{" "}
+                    advance to confirm — remaining{" "}
+                    <span className="font-semibold text-ink">
+                      {formatPrice(estimatedBalance)}
+                    </span>{" "}
+                    on delivery. We&apos;ll share payment details on WhatsApp.
+                  </p>
                 </div>
                 <p className="mt-2 text-[11px] leading-relaxed text-ink-soft">
                   Coupon codes and final delivery charges are confirmed at

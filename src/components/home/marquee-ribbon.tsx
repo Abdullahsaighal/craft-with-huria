@@ -1,4 +1,5 @@
 import { Sparkles } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { formatPrice } from "@/lib/format";
 
 export function MarqueeRibbon({
@@ -14,7 +15,7 @@ export function MarqueeRibbon({
   const items = [
     "Handmade with love",
     "Personalised names & messages",
-    "Cash on Delivery across Pakistan",
+    `${siteConfig.advancePaymentPercent}% advance · Cash on Delivery across Pakistan`,
     freeDeliveryText,
     "7-day easy returns",
     "Gift-ready packaging",

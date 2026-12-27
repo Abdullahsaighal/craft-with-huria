@@ -11,6 +11,11 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { formatPrice } from "@/lib/format";
+import {
+  ADVANCE_PAYMENT_PERCENT,
+  getAdvancePaymentAmount,
+  getRemainingPaymentAmount,
+} from "@/lib/payments/advance";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import type { OrderDetails } from "@/types/orders";
 
@@ -33,12 +38,16 @@ export function OrderPaymentPanel({ order }: { order: OrderDetails }) {
   const isRefunded = order.paymentStatus === "refunded";
   const isFailed = order.paymentStatus === "failed";
   const total = formatPrice(order.total);
+  const advanceAmount = getAdvancePaymentAmount(order.total);
+  const remainingAmount = getRemainingPaymentAmount(order.total);
+  const advance = formatPrice(advanceAmount);
+  const remaining = formatPrice(remainingAmount);
 
   let tone: keyof typeof panelStyles = "brand";
-  let title = "Pay on delivery";
+  let title = `Pay ${ADVANCE_PAYMENT_PERCENT}% advance to confirm`;
   let Icon = Banknote;
-  let ctaLabel = "Message us on WhatsApp";
-  let whatsappMessage = `Hello ${siteConfig.name}, I have a question about order ${order.orderNumber} (${total}).`;
+  let ctaLabel = "Send advance on WhatsApp";
+  let whatsappMessage = `Hello ${siteConfig.name}, I placed order ${order.orderNumber} (total ${total}) and want to pay the ${ADVANCE_PAYMENT_PERCENT}% advance of ${advance}.`;
   let body: ReactNode;
 
   if (isCancelled) {
@@ -99,18 +108,27 @@ export function OrderPaymentPanel({ order }: { order: OrderDetails }) {
     );
   } else if (isBank) {
     tone = "accent";
-    title = "Complete your bank transfer";
+    title = `Pay ${ADVANCE_PAYMENT_PERCENT}% advance to confirm`;
     Icon = Landmark;
-    ctaLabel = "Send payment receipt on WhatsApp";
-    whatsappMessage = `Hello ${siteConfig.name}, I placed order ${order.orderNumber} (total ${total}) and want to complete the bank transfer.`;
+    ctaLabel = "Send advance receipt on WhatsApp";
+    whatsappMessage = `Hello ${siteConfig.name}, I placed order ${order.orderNumber} (total ${total}) and want to pay the ${ADVANCE_PAYMENT_PERCENT}% advance of ${advance}.`;
     body = (
       <>
         {isFailed ? (
           <p>
-            Your previous payment attempt was not completed. You can transfer
-            the amount using the details below.
+            Your previous payment attempt was not completed. You can send the
+            advance using the details below.
           </p>
         ) : null}
+        <p>
+          To confirm order{" "}
+          <span className="font-semibold">{order.orderNumber}</span>, send a{" "}
+          {ADVANCE_PAYMENT_PERCENT}% advance of{" "}
+          <span className="font-semibold">{advance}</span> (total{" "}
+          {total}). The remaining{" "}
+          <span className="font-semibold">{remaining}</span> can be paid on
+          delivery or by bank transfer.
+        </p>
         {bankConfigured ? (
           <dl className="grid gap-2 rounded-2xl border border-accent/20 bg-white/70 p-4 text-sm sm:grid-cols-2">
             <div>
@@ -142,14 +160,13 @@ export function OrderPaymentPanel({ order }: { order: OrderDetails }) {
           </dl>
         ) : (
           <p>
-            Our team will share our bank account details with you on WhatsApp.
-            Send us a message with your order number to receive them.
+            Message us on WhatsApp and our team will share Easypaisa, JazzCash
+            or bank transfer details for your advance payment.
           </p>
         )}
         <p>
-          Transfer <span className="font-semibold">{total}</span> and send the
-          payment receipt on WhatsApp with your order number. Your order is
-          confirmed once the transfer is received.
+          Send the advance receipt on WhatsApp with your order number. Your
+          order is confirmed once the advance is received.
         </p>
       </>
     );
@@ -168,16 +185,24 @@ export function OrderPaymentPanel({ order }: { order: OrderDetails }) {
     );
   } else {
     tone = "brand";
-    title = "Pay on delivery";
+    title = `Pay ${ADVANCE_PAYMENT_PERCENT}% advance to confirm`;
     Icon = Banknote;
     body = (
-      <p>
-        Please keep the exact amount of{" "}
-        <span className="font-semibold">{total}</span> ready in cash when your
-        order arrives. Our team will call you on{" "}
-        <span className="font-semibold">{order.customerPhone}</span> before
-        dispatch to confirm the delivery.
-      </p>
+      <>
+        <p>
+          Your order is confirmed once we receive a{" "}
+          {ADVANCE_PAYMENT_PERCENT}% advance of{" "}
+          <span className="font-semibold">{advance}</span> (total {total}) for
+          order <span className="font-semibold">{order.orderNumber}</span>. Our
+          team will share Easypaisa, JazzCash or bank transfer details with you
+          on WhatsApp at <span className="font-semibold">{order.customerPhone}</span>.
+        </p>
+        <p>
+          Send the payment receipt on WhatsApp to confirm your order. The
+          remaining <span className="font-semibold">{remaining}</span> is paid
+          in cash when your order arrives.
+        </p>
+      </>
     );
   }
 

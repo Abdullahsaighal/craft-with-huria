@@ -20,7 +20,7 @@ import { getStoreSettings } from "@/lib/settings/store-settings";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Us",
-  description: `${siteConfig.name} creates handmade gifts and handcrafted bouquets for every occasion across Pakistan — with Cash on Delivery and honest prices.`,
+  description: `${siteConfig.name} creates handmade gifts and handcrafted bouquets for every occasion across Pakistan — with ${siteConfig.advancePaymentPercent}% advance payment, Cash on Delivery and honest prices.`,
   path: "/about",
 });
 
@@ -60,7 +60,7 @@ export default async function AboutPage() {
     {
       icon: PackageCheck,
       title: "Cash on Delivery",
-      detail: "Pay when your order arrives",
+      detail: `${siteConfig.advancePaymentPercent}% advance, rest on delivery`,
     },
     {
       icon: RotateCcw,

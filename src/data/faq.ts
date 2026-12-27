@@ -36,17 +36,22 @@ export function buildFaqCategories({
       {
         question: "How do I place an order?",
         answer:
-          "Browse the shop, add what you love to your cart and head to checkout. Checkout works as a guest — we only ask for the details needed to deliver your order: your name, phone number, delivery address and (optionally) your email. You can pay with Cash on Delivery or by bank transfer.",
+          "Browse the shop, add what you love to your cart and head to checkout. Checkout works as a guest — we only ask for the details needed to deliver your order: your name, phone number, delivery address and (optionally) your email. A 50% advance payment is required to confirm every order, with the rest paid on delivery or by bank transfer.",
       },
       {
         question: "What payment methods do you accept?",
         answer:
-          "We accept Cash on Delivery (COD) and bank transfer. With COD, you pay in cash when your parcel arrives. With bank transfer, our bank details are shown at checkout and your order is confirmed once we verify your payment — sending us the transfer receipt on WhatsApp helps us confirm it faster.",
+          "We accept a 50% advance payment via Easypaisa, JazzCash or bank transfer — our team shares the payment details on WhatsApp after you place your order. The remaining 50% is paid in cash on delivery (COD) or by bank transfer. Send your advance payment receipt on WhatsApp with your order number so we can confirm it quickly.",
+      },
+      {
+        question: "How much advance payment do I need to pay?",
+        answer:
+          "Every order requires a 50% advance of the order total to confirm it. The remaining 50% is due on delivery for Cash on Delivery orders, or by bank transfer. Your checkout, order confirmation and Track Order pages show the exact advance amount in PKR. Our team shares Easypaisa, JazzCash or bank transfer details on WhatsApp, and we confirm your order once the advance is received.",
       },
       {
         question: "Is Cash on Delivery available everywhere?",
         answer:
-          "COD is available for orders delivered across Pakistan wherever our courier partners provide coverage. If COD is not possible for a remote address, our team will contact you before dispatch to arrange an alternative.",
+          "COD is available for orders delivered across Pakistan wherever our courier partners provide coverage. A 50% advance payment is required first to confirm your COD order, and the remaining 50% is paid in cash when the parcel arrives. If COD is not possible for a remote address, our team will contact you before dispatch to arrange an alternative.",
       },
       {
         question: "How do I use a coupon code?",
@@ -81,7 +86,7 @@ export function buildFaqCategories({
       {
         question: "How can I track my order?",
         answer:
-          "Visit the Track Order page and enter your order number along with the phone number or email you used at checkout. You will see the latest status of your order and the next steps.",
+          "Visit the Track Order page and enter your order number along with the phone number or email you used at checkout. You will see the latest status of your order, the advance and remaining payment amounts, and the next steps.",
       },
       {
         question: "Do you deliver to remote areas?",
